@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Key Extraction 3D — Full Story Edition</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div class="hud-overlay">
+    <!-- TOP TELEMETRY BAR -->
+    <header class="hud-top">
+      <div class="hud-meters">
+        <div class="stage-badge" id="stage-badge">ACT 1 • SECTOR <span id="stage-num">01 / 03</span></div>
+
+        <div class="meter-group">
+          <div class="meter-label">
+            <span id="hp-label">ARMOR HP</span>
+            <span id="hp-text">100</span>
+          </div>
+          <div class="meter-track">
+            <div id="hp-fill" class="meter-fill hp-fill" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="meter-group" id="shield-group">
+          <div class="meter-label">
+            <span>SHIELD</span>
+            <span id="shield-text">0</span>
+          </div>
+          <div class="meter-track">
+            <div id="shield-fill" class="meter-fill shield-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="objective-pill" id="objective-text">ELIMINATE HOSTILES</div>
+
+      <div class="hud-actions">
+        <button id="cam-btn" class="hud-btn btn-cam">CAM: ISO [C]</button>
+        <button id="pause-btn" class="hud-btn btn-pause">PAUSE</button>
+        <button id="retry-btn" class="hud-btn">RETRY STAGE</button>
+        <button id="restart-btn" class="hud-btn btn-subtle">NEW GAME</button>
+      </div>
+    </header>
+
+    <!-- BOTTOM LOADOUT & ABILITY DASHBOARD (ACT 1) -->
+    <footer class="hud-bottom" id="soldier-hud">
+      <div class="weapon-dock">
+        <div id="slot-1" class="weapon-card active" data-slot="1">
+          <div class="weapon-header">
+            <span class="key-cap">1</span>
+            <span class="weapon-name">AK-47 RIFLE</span>
+          </div>
+          <div class="weapon-footer">
+            <span class="weapon-tag">7.62MM • AUTO</span>
+            <span class="weapon-ammo inf">∞ INF</span>
+          </div>
+        </div>
+
+        <div id="slot-2" class="weapon-card" data-slot="2">
+          <div class="weapon-header">
+            <span class="key-cap">2</span>
+            <span class="weapon-name">DESERT EAGLE</span>
+          </div>
+          <div class="weapon-footer">
+            <span class="weapon-tag">.50 AE • HEAVY</span>
+            <span id="railgun-ammo-text" class="weapon-ammo">MAG: 7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-dock">
+        <div id="dash-card" class="ability-card">
+          <div class="ability-top">
+            <span class="key-cap">SPACE</span>
+            <span class="ability-name">TACTICAL DASH</span>
+          </div>
+          <div class="meter-track mini-track">
+            <div id="dash-fill" class="meter-fill dash-fill" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div id="overdrive-card" class="ability-card">
+          <div class="ability-top">
+            <span class="key-cap">E / RMB</span>
+            <span class="ability-name">OVERDRIVE</span>
+            <span id="overdrive-pct" class="ability-pct">40%</span>
+          </div>
+          <div class="meter-track mini-track">
+            <div id="overdrive-fill" class="meter-fill overdrive-fill" style="width: 40%"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- BOTTOM DRONE FLIGHT HUD (ACT 2 & ACT 3) -->
+    <footer class="hud-bottom hidden" id="drone-hud">
+      <div class="weapon-dock">
+        <div class="weapon-card active" style="width: 390px;">
+          <div class="weapon-header">
+            <span class="key-cap">A / D</span>
+            <span class="weapon-name">TILT LEFT / RIGHT</span>
+            <span class="key-cap" id="drone-fire-badge">CLICK / F • NOSE CANNONS</span>
+          </div>
+          <div class="weapon-footer">
+            <span class="weapon-tag" id="drone-sub-hint">W / S ALTITUDE • WEAVE THROUGH CANYON PEAKS</span>
+          </div>
+        </div>
+      </div>
+      <div class="ability-dock">
+        <div class="ability-card overdrive-ready" style="width: 260px;">
+          <div class="ability-top">
+            <span class="key-cap" id="drone-target-label">DISTANCE TO TOWER</span>
+            <span id="drone-dist-text" class="ability-pct">340M</span>
+          </div>
+          <div class="meter-track mini-track">
+            <div id="drone-progress-fill" class="meter-fill overdrive-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FLOATING 3D POPUPS CONTAINER -->
+  <div id="floating-layer" class="floating-layer"></div>
+
+  <!-- STAGE BANNER -->
+  <div id="stage-banner" class="stage-banner hidden">SECTOR 01: OUTPOST</div>
+
+  <!-- BRIEFING / PAUSE / END OVERLAYS -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-card">
+      <div id="modal-tag" class="modal-tag">3D TACTICAL STORY MODE</div>
+      <h1 id="modal-title">KEY EXTRACTION 3D</h1>
+      <p id="modal-subtitle">Clear 3 sectors, enter the ground portal, place the Temple's Magic Ball atop the Beacon Tower, and blast your way out during the canyon collapse!</p>
+      <div class="modal-hints">
+        <span><strong>WASD</strong> Move / Altitude</span>
+        <span><strong>A / D</strong> Tilt Drone</span>
+        <span><strong>Click / F</strong> Shoot</span>
+        <span><strong>Space</strong> Dash</span>
+        <span><strong>E / RMB</strong> Overdrive</span>
+      </div>
+      <button id="modal-action-btn" class="modal-btn">DEPLOY AGENT</button>
+    </div>
+  </div>
+
+  <script src="game3d.js"></script>
+</body>
+</html>

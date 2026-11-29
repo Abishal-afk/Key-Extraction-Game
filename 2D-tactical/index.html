@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Key Extraction — Tactical Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrapper">
+    <!-- TOP TACTICAL TELEMETRY BAR -->
+    <header class="hud-top">
+      <div class="hud-meters">
+        <div class="stage-badge">SECTOR <span id="stage-num">01 / 03</span></div>
+
+        <div class="meter-group">
+          <div class="meter-label">
+            <span>ARMOR HP</span>
+            <span id="hp-text">100</span>
+          </div>
+          <div class="meter-track">
+            <div id="hp-fill" class="meter-fill hp-fill" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="meter-group">
+          <div class="meter-label">
+            <span>SHIELD</span>
+            <span id="shield-text">0</span>
+          </div>
+          <div class="meter-track">
+            <div id="shield-fill" class="meter-fill shield-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="objective-pill" id="objective-text">ELIMINATE HOSTILES</div>
+
+      <div class="hud-actions">
+        <button id="pause-btn" class="hud-btn btn-pause">PAUSE</button>
+        <button id="retry-btn" class="hud-btn">RETRY STAGE</button>
+        <button id="restart-btn" class="hud-btn btn-subtle">NEW GAME</button>
+      </div>
+    </header>
+
+    <!-- MAIN PLAYFIELD -->
+    <canvas id="gameCanvas" width="900" height="600"></canvas>
+
+    <!-- BOTTOM LOADOUT & ABILITY DASHBOARD -->
+    <footer class="hud-bottom">
+      <div class="weapon-dock">
+        <div id="slot-1" class="weapon-card active" data-slot="1">
+          <div class="weapon-header">
+            <span class="key-cap">1</span>
+            <span class="weapon-name">ASSAULT RIFLE</span>
+          </div>
+          <div class="weapon-footer">
+            <span class="weapon-tag">AUTO • RAPID</span>
+            <span class="weapon-ammo inf">∞ INF</span>
+          </div>
+        </div>
+
+        <div id="slot-2" class="weapon-card" data-slot="2">
+          <div class="weapon-header">
+            <span class="key-cap">2</span>
+            <span class="weapon-name">HEAVY RAILGUN</span>
+          </div>
+          <div class="weapon-footer">
+            <span class="weapon-tag">PIERCING SLUG</span>
+            <span id="railgun-ammo-text" class="weapon-ammo">MAG: 6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-dock">
+        <div id="dash-card" class="ability-card ready">
+          <div class="ability-top">
+            <span class="key-cap">SPACE</span>
+            <span class="ability-name">TACTICAL DASH</span>
+          </div>
+          <div class="meter-track mini-track">
+            <div id="dash-fill" class="meter-fill dash-fill" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div id="overdrive-card" class="ability-card">
+          <div class="ability-top">
+            <span class="key-cap">E / RMB</span>
+            <span class="ability-name">OVERDRIVE</span>
+            <span id="overdrive-pct" class="ability-pct">40%</span>
+          </div>
+          <div class="meter-track mini-track">
+            <div id="overdrive-fill" class="meter-fill overdrive-fill" style="width: 40%"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
